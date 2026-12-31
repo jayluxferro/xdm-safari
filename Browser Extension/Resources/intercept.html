@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Download sent to XDM</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="intercept.js"></script>
+    <style>
+        body {
+            width: auto;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        .card {
+            max-width: 460px;
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            overflow: hidden;
+        }
+        .card[hidden] {
+            display: none;
+        }
+        .file-name {
+            margin: 6px 0 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            word-break: break-all;
+        }
+        .url-text {
+            margin: 6px 0 0;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .secondary-button {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+            color: var(--text);
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .secondary-button:hover {
+            background: var(--bg-hover);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" id="card" hidden>
+        <header class="app-header">
+            <h1>XDM</h1>
+        </header>
+        <div class="page-body">
+            <div class="notice ok" id="notice">
+                <h2 id="status">Download sent to XDM</h2>
+                <p id="detail">Safari's download was blocked and handed off to XDM.</p>
+                <p class="file-name" id="fileName" hidden></p>
+                <p class="url-text" id="url"></p>
+            </div>
+            <div class="button-row">
+                <button class="primary-button" id="goBack" type="button" hidden>Go back</button>
+                <button class="secondary-button" id="closeTab" type="button">Close tab</button>
+                <button class="secondary-button" id="safariDownload" type="button">Download in Safari instead</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

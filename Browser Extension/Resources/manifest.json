@@ -1,33 +1,87 @@
 {
-  "manifest_version": 2,
-  "name": "XDM Safari Extension",
-  "description": "XDM integration module for Safari",
-  "version": "1.0.0",
-  "icons": {
-    "48": "icon.png"
-  },
-  "background": {
-    "page": "background.html"
-  },
-  "browser_action": {
-    "default_icon": "icon.png"
-  },
-  "permissions": [
-    "tabs",
-    "cookies",
-    "contextMenus",
-    "activeTab",
-    "webRequest",
-    "nativeMessaging",
-    "*://*/*"
-  ],
-  "commands": {
-    "toggle-monitoring": {
-      "suggested_key": {
-        "default": "Command+Shift+E",
-        "mac": "Command+Shift+E"
-      },
-      "description": "Toggle monitoring"
+    "manifest_version": 3,
+    "name": "XDM",
+    "version": "2.0.0",
+    "description": "Send downloads, videos and page links from Safari to Xtreme Download Manager (XDM). Works with XDM 9.0.9 and higher.",
+    "homepage_url": "https://github.com/jayluxferro/xdm-safari",
+    "action": {
+        "default_title": "XDM",
+        "default_icon": {
+            "16": "icon16-mono.png",
+            "48": "icon48-mono.png",
+            "128": "icon128-mono.png"
+        }
+    },
+    "host_permissions": [
+        "*://*/*"
+    ],
+    "permissions": [
+        "cookies",
+        "webRequest",
+        "declarativeNetRequest",
+        "declarativeNetRequestWithHostAccess",
+        "storage",
+        "contextMenus",
+        "alarms",
+        "scripting",
+        "tabs",
+        "nativeMessaging"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "intercept.html"
+            ],
+            "matches": [
+                "http://*/*",
+                "https://*/*"
+            ]
+        }
+    ],
+    "commands": {
+        "open-bulk": {
+            "suggested_key": {
+                "default": "Alt+Shift+D",
+                "mac": "Alt+Shift+D"
+            },
+            "description": "Grab all links for this page with XDM"
+        },
+        "toggle-monitoring": {
+            "suggested_key": {
+                "default": "Command+Shift+E",
+                "mac": "Command+Shift+E"
+            },
+            "description": "Toggle XDM browser monitoring"
+        }
+    },
+    "background": {
+        "scripts": [
+            "background.js"
+        ],
+        "persistent": false
+    },
+    "content_scripts": [
+        {
+            "matches": ["http://*/*", "https://*/*"],
+            "exclude_matches": [
+                "*://*.youtube.com/*",
+                "*://*.youtu.be/*",
+                "*://*.youtube-nocookie.com/*",
+                "*://*.youtubekids.com/*",
+                "*://*.ytimg.com/*"
+            ],
+            "js": [
+                "hls-relay.js",
+                "track-watcher.js",
+                "download-interceptor.js"
+            ],
+            "all_frames": true,
+            "run_at": "document_start"
+        }
+    ],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
     }
-  }
 }

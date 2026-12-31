@@ -7,18 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		692AB87D253177FA0063B559 /* loader.gif in Resources */ = {isa = PBXBuildFile; fileRef = 692AB87C253177FA0063B559 /* loader.gif */; };
-		698B79A6252E005500BBE412 /* fatal.html in Resources */ = {isa = PBXBuildFile; fileRef = 698B7999252E005400BBE412 /* fatal.html */; };
-		698B79A7252E005500BBE412 /* icon_disabled.png in Resources */ = {isa = PBXBuildFile; fileRef = 698B799A252E005400BBE412 /* icon_disabled.png */; };
-		698B79A8252E005500BBE412 /* icon_blocked.png in Resources */ = {isa = PBXBuildFile; fileRef = 698B799B252E005400BBE412 /* icon_blocked.png */; };
 		698B79A9252E005500BBE412 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 698B799C252E005400BBE412 /* popup.js */; };
-		698B79AA252E005500BBE412 /* status.html in Resources */ = {isa = PBXBuildFile; fileRef = 698B799D252E005400BBE412 /* status.html */; };
-		698B79AB252E005500BBE412 /* icon-128.png in Resources */ = {isa = PBXBuildFile; fileRef = 698B799E252E005400BBE412 /* icon-128.png */; };
-		698B79AC252E005500BBE412 /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 698B799F252E005400BBE412 /* icon.png */; };
-		698B79AD252E005500BBE412 /* bg.js in Resources */ = {isa = PBXBuildFile; fileRef = 698B79A0252E005400BBE412 /* bg.js */; };
 		698B79AE252E005500BBE412 /* disabled.html in Resources */ = {isa = PBXBuildFile; fileRef = 698B79A1252E005400BBE412 /* disabled.html */; };
-		698B79AF252E005500BBE412 /* background.html in Resources */ = {isa = PBXBuildFile; fileRef = 698B79A2252E005500BBE412 /* background.html */; };
-		698B79B0252E005500BBE412 /* contentscript.js in Resources */ = {isa = PBXBuildFile; fileRef = 698B79A3252E005500BBE412 /* contentscript.js */; };
 		698B79B1252E005500BBE412 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 698B79A4252E005500BBE412 /* manifest.json */; };
 		698B79B2252E005500BBE412 /* styles.css in Resources */ = {isa = PBXBuildFile; fileRef = 698B79A5252E005500BBE412 /* styles.css */; };
 		699BEFCD252D472F00598190 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699BEFCC252D472F00598190 /* AppDelegate.swift */; };
@@ -28,6 +18,32 @@
 		699BEFDB252D473100598190 /* XDM Safari Extension Extension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 699BEFDA252D473100598190 /* XDM Safari Extension Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		699BEFE0252D473100598190 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 699BEFDF252D473100598190 /* Cocoa.framework */; };
 		699BEFE3252D473100598190 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699BEFE2252D473100598190 /* SafariWebExtensionHandler.swift */; };
+		69A20001252E005500BBE412 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10001252E005500BBE412 /* background.js */; };
+		69A20002252E005500BBE412 /* blocked-sites.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10002252E005500BBE412 /* blocked-sites.js */; };
+		69A20003252E005500BBE412 /* bulk.css in Resources */ = {isa = PBXBuildFile; fileRef = 69A10003252E005500BBE412 /* bulk.css */; };
+		69A20004252E005500BBE412 /* bulk.html in Resources */ = {isa = PBXBuildFile; fileRef = 69A10004252E005500BBE412 /* bulk.html */; };
+		69A20005252E005500BBE412 /* bulk.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10005252E005500BBE412 /* bulk.js */; };
+		69A20006252E005500BBE412 /* classify.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10006252E005500BBE412 /* classify.js */; };
+		69A20007252E005500BBE412 /* collector.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10007252E005500BBE412 /* collector.js */; };
+		69A20009252E005500BBE412 /* download-interceptor.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10009252E005500BBE412 /* download-interceptor.js */; };
+		69A2000A252E005500BBE412 /* error.html in Resources */ = {isa = PBXBuildFile; fileRef = 69A1000A252E005500BBE412 /* error.html */; };
+		69A2000B252E005500BBE412 /* error.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A1000B252E005500BBE412 /* error.js */; };
+		69A2000C252E005500BBE412 /* hls-hook.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A1000C252E005500BBE412 /* hls-hook.js */; };
+		69A2000D252E005500BBE412 /* hls-relay.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A1000D252E005500BBE412 /* hls-relay.js */; };
+		69A2000E252E005500BBE412 /* icon128-mono.png in Resources */ = {isa = PBXBuildFile; fileRef = 69A1000E252E005500BBE412 /* icon128-mono.png */; };
+		69A2000F252E005500BBE412 /* icon128.png in Resources */ = {isa = PBXBuildFile; fileRef = 69A1000F252E005500BBE412 /* icon128.png */; };
+		69A20010252E005500BBE412 /* icon16-mono.png in Resources */ = {isa = PBXBuildFile; fileRef = 69A10010252E005500BBE412 /* icon16-mono.png */; };
+		69A20011252E005500BBE412 /* icon16.png in Resources */ = {isa = PBXBuildFile; fileRef = 69A10011252E005500BBE412 /* icon16.png */; };
+		69A20012252E005500BBE412 /* icon48-mono.png in Resources */ = {isa = PBXBuildFile; fileRef = 69A10012252E005500BBE412 /* icon48-mono.png */; };
+		69A20013252E005500BBE412 /* icon48.png in Resources */ = {isa = PBXBuildFile; fileRef = 69A10013252E005500BBE412 /* icon48.png */; };
+		69A2001D252E005500BBE412 /* intercept.html in Resources */ = {isa = PBXBuildFile; fileRef = 69A1001D252E005500BBE412 /* intercept.html */; };
+		69A2001E252E005500BBE412 /* intercept.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A1001E252E005500BBE412 /* intercept.js */; };
+		69A20016252E005500BBE412 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 69A10016252E005500BBE412 /* popup.html */; };
+		69A20017252E005500BBE412 /* preview.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10017252E005500BBE412 /* preview.js */; };
+		69A20019252E005500BBE412 /* rt-observer.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A10019252E005500BBE412 /* rt-observer.js */; };
+		69A2001A252E005500BBE412 /* site-access.html in Resources */ = {isa = PBXBuildFile; fileRef = 69A1001A252E005500BBE412 /* site-access.html */; };
+		69A2001B252E005500BBE412 /* site-access.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A1001B252E005500BBE412 /* site-access.js */; };
+		69A2001C252E005500BBE412 /* track-watcher.js in Resources */ = {isa = PBXBuildFile; fileRef = 69A1001C252E005500BBE412 /* track-watcher.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,18 +71,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		692AB87C253177FA0063B559 /* loader.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = loader.gif; sourceTree = "<group>"; };
-		698B7999252E005400BBE412 /* fatal.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = fatal.html; sourceTree = "<group>"; };
-		698B799A252E005400BBE412 /* icon_disabled.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_disabled.png; sourceTree = "<group>"; };
-		698B799B252E005400BBE412 /* icon_blocked.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon_blocked.png; sourceTree = "<group>"; };
 		698B799C252E005400BBE412 /* popup.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
-		698B799D252E005400BBE412 /* status.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = status.html; sourceTree = "<group>"; };
-		698B799E252E005400BBE412 /* icon-128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon-128.png"; sourceTree = "<group>"; };
-		698B799F252E005400BBE412 /* icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon.png; sourceTree = "<group>"; };
-		698B79A0252E005400BBE412 /* bg.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = bg.js; sourceTree = "<group>"; };
 		698B79A1252E005400BBE412 /* disabled.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = disabled.html; sourceTree = "<group>"; };
-		698B79A2252E005500BBE412 /* background.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = background.html; sourceTree = "<group>"; };
-		698B79A3252E005500BBE412 /* contentscript.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = contentscript.js; sourceTree = "<group>"; };
 		698B79A4252E005500BBE412 /* manifest.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = manifest.json; sourceTree = "<group>"; };
 		698B79A5252E005500BBE412 /* styles.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = styles.css; sourceTree = "<group>"; };
 		699BEFC8252D472F00598190 /* XDM Safari Extension.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "XDM Safari Extension.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,6 +87,32 @@
 		699BEFE2252D473100598190 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
 		699BEFE4252D473100598190 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		699BEFE5252D473100598190 /* Browser_Extension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Browser_Extension.entitlements; sourceTree = "<group>"; };
+		69A10001252E005500BBE412 /* background.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = background.js; sourceTree = "<group>"; };
+		69A10002252E005500BBE412 /* blocked-sites.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "blocked-sites.js"; sourceTree = "<group>"; };
+		69A10003252E005500BBE412 /* bulk.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = bulk.css; sourceTree = "<group>"; };
+		69A10004252E005500BBE412 /* bulk.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = bulk.html; sourceTree = "<group>"; };
+		69A10005252E005500BBE412 /* bulk.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = bulk.js; sourceTree = "<group>"; };
+		69A10006252E005500BBE412 /* classify.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = classify.js; sourceTree = "<group>"; };
+		69A10007252E005500BBE412 /* collector.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = collector.js; sourceTree = "<group>"; };
+		69A10009252E005500BBE412 /* download-interceptor.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "download-interceptor.js"; sourceTree = "<group>"; };
+		69A1000A252E005500BBE412 /* error.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = error.html; sourceTree = "<group>"; };
+		69A1000B252E005500BBE412 /* error.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = error.js; sourceTree = "<group>"; };
+		69A1000C252E005500BBE412 /* hls-hook.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "hls-hook.js"; sourceTree = "<group>"; };
+		69A1000D252E005500BBE412 /* hls-relay.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "hls-relay.js"; sourceTree = "<group>"; };
+		69A1000E252E005500BBE412 /* icon128-mono.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon128-mono.png"; sourceTree = "<group>"; };
+		69A1000F252E005500BBE412 /* icon128.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon128.png; sourceTree = "<group>"; };
+		69A10010252E005500BBE412 /* icon16-mono.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon16-mono.png"; sourceTree = "<group>"; };
+		69A10011252E005500BBE412 /* icon16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon16.png; sourceTree = "<group>"; };
+		69A10012252E005500BBE412 /* icon48-mono.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon48-mono.png"; sourceTree = "<group>"; };
+		69A10013252E005500BBE412 /* icon48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon48.png; sourceTree = "<group>"; };
+		69A1001D252E005500BBE412 /* intercept.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = intercept.html; sourceTree = "<group>"; };
+		69A1001E252E005500BBE412 /* intercept.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = intercept.js; sourceTree = "<group>"; };
+		69A10016252E005500BBE412 /* popup.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = popup.html; sourceTree = "<group>"; };
+		69A10017252E005500BBE412 /* preview.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = preview.js; sourceTree = "<group>"; };
+		69A10019252E005500BBE412 /* rt-observer.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "rt-observer.js"; sourceTree = "<group>"; };
+		69A1001A252E005500BBE412 /* site-access.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = "site-access.html"; sourceTree = "<group>"; };
+		69A1001B252E005500BBE412 /* site-access.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "site-access.js"; sourceTree = "<group>"; };
+		69A1001C252E005500BBE412 /* track-watcher.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = "track-watcher.js"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,20 +137,36 @@
 		6941029D252E00C5008F250F /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				692AB87C253177FA0063B559 /* loader.gif */,
-				698B79A2252E005500BBE412 /* background.html */,
-				698B79A0252E005400BBE412 /* bg.js */,
-				698B79A3252E005500BBE412 /* contentscript.js */,
+				69A10001252E005500BBE412 /* background.js */,
+				69A10002252E005500BBE412 /* blocked-sites.js */,
+				69A10003252E005500BBE412 /* bulk.css */,
+				69A10004252E005500BBE412 /* bulk.html */,
+				69A10005252E005500BBE412 /* bulk.js */,
+				69A10006252E005500BBE412 /* classify.js */,
+				69A10007252E005500BBE412 /* collector.js */,
 				698B79A1252E005400BBE412 /* disabled.html */,
-				698B7999252E005400BBE412 /* fatal.html */,
-				698B799B252E005400BBE412 /* icon_blocked.png */,
-				698B799A252E005400BBE412 /* icon_disabled.png */,
-				698B799E252E005400BBE412 /* icon-128.png */,
-				698B799F252E005400BBE412 /* icon.png */,
+				69A10009252E005500BBE412 /* download-interceptor.js */,
+				69A1000A252E005500BBE412 /* error.html */,
+				69A1000B252E005500BBE412 /* error.js */,
+				69A1000C252E005500BBE412 /* hls-hook.js */,
+				69A1000D252E005500BBE412 /* hls-relay.js */,
+				69A1000E252E005500BBE412 /* icon128-mono.png */,
+				69A1000F252E005500BBE412 /* icon128.png */,
+				69A10010252E005500BBE412 /* icon16-mono.png */,
+				69A10011252E005500BBE412 /* icon16.png */,
+				69A10012252E005500BBE412 /* icon48-mono.png */,
+				69A10013252E005500BBE412 /* icon48.png */,
+				69A1001D252E005500BBE412 /* intercept.html */,
+				69A1001E252E005500BBE412 /* intercept.js */,
 				698B79A4252E005500BBE412 /* manifest.json */,
+				69A10016252E005500BBE412 /* popup.html */,
 				698B799C252E005400BBE412 /* popup.js */,
-				698B799D252E005400BBE412 /* status.html */,
+				69A10017252E005500BBE412 /* preview.js */,
+				69A10019252E005500BBE412 /* rt-observer.js */,
+				69A1001A252E005500BBE412 /* site-access.html */,
+				69A1001B252E005500BBE412 /* site-access.js */,
 				698B79A5252E005500BBE412 /* styles.css */,
+				69A1001C252E005500BBE412 /* track-watcher.js */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -263,20 +311,36 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				698B79A7252E005500BBE412 /* icon_disabled.png in Resources */,
-				698B79AD252E005500BBE412 /* bg.js in Resources */,
-				698B79AC252E005500BBE412 /* icon.png in Resources */,
-				698B79A8252E005500BBE412 /* icon_blocked.png in Resources */,
-				698B79B2252E005500BBE412 /* styles.css in Resources */,
-				698B79B1252E005500BBE412 /* manifest.json in Resources */,
+				69A20001252E005500BBE412 /* background.js in Resources */,
+				69A20002252E005500BBE412 /* blocked-sites.js in Resources */,
+				69A20003252E005500BBE412 /* bulk.css in Resources */,
+				69A20004252E005500BBE412 /* bulk.html in Resources */,
+				69A20005252E005500BBE412 /* bulk.js in Resources */,
+				69A20006252E005500BBE412 /* classify.js in Resources */,
+				69A20007252E005500BBE412 /* collector.js in Resources */,
 				698B79AE252E005500BBE412 /* disabled.html in Resources */,
-				698B79AB252E005500BBE412 /* icon-128.png in Resources */,
-				698B79A6252E005500BBE412 /* fatal.html in Resources */,
+				69A20009252E005500BBE412 /* download-interceptor.js in Resources */,
+				69A2000A252E005500BBE412 /* error.html in Resources */,
+				69A2000B252E005500BBE412 /* error.js in Resources */,
+				69A2000C252E005500BBE412 /* hls-hook.js in Resources */,
+				69A2000D252E005500BBE412 /* hls-relay.js in Resources */,
+				69A2000E252E005500BBE412 /* icon128-mono.png in Resources */,
+				69A2000F252E005500BBE412 /* icon128.png in Resources */,
+				69A20010252E005500BBE412 /* icon16-mono.png in Resources */,
+				69A20011252E005500BBE412 /* icon16.png in Resources */,
+				69A20012252E005500BBE412 /* icon48-mono.png in Resources */,
+				69A20013252E005500BBE412 /* icon48.png in Resources */,
+				69A2001D252E005500BBE412 /* intercept.html in Resources */,
+				69A2001E252E005500BBE412 /* intercept.js in Resources */,
+				698B79B1252E005500BBE412 /* manifest.json in Resources */,
+				69A20016252E005500BBE412 /* popup.html in Resources */,
 				698B79A9252E005500BBE412 /* popup.js in Resources */,
-				698B79B0252E005500BBE412 /* contentscript.js in Resources */,
-				692AB87D253177FA0063B559 /* loader.gif in Resources */,
-				698B79AF252E005500BBE412 /* background.html in Resources */,
-				698B79AA252E005500BBE412 /* status.html in Resources */,
+				69A20017252E005500BBE412 /* preview.js in Resources */,
+				69A20019252E005500BBE412 /* rt-observer.js in Resources */,
+				69A2001A252E005500BBE412 /* site-access.html in Resources */,
+				69A2001B252E005500BBE412 /* site-access.js in Resources */,
+				698B79B2252E005500BBE412 /* styles.css in Resources */,
+				69A2001C252E005500BBE412 /* track-watcher.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -373,7 +437,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -428,7 +492,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -443,7 +507,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Browser Extension/Browser_Extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3Y37VQ6H2R;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "Browser Extension/Info.plist";
@@ -452,8 +516,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.sperixlabs.xdm.extension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -467,7 +531,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Browser Extension/Browser_Extension.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3Y37VQ6H2R;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "Browser Extension/Info.plist";
@@ -476,8 +540,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.sperixlabs.xdm.extension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -495,7 +559,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3Y37VQ6H2R;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "XDM Extension/Info.plist";
@@ -503,8 +567,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.sperixlabs.xdm;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -521,7 +585,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3Y37VQ6H2R;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "XDM Extension/Info.plist";
@@ -529,8 +593,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.14;
-				MARKETING_VERSION = 1.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.sperixlabs.xdm;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;

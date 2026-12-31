@@ -1,95 +1,249 @@
-window.onload = function () {
-    document.getElementById('content').style.display = 'none';
-    document.getElementById('loader').style.display = 'block';
-    
-    browser.runtime.sendMessage({ type: "stat" }, function (response) {
-        // console.log(response)
-        document.getElementById("chk").checked = !response.isDisabled;
+"use strict";
 
-        var button = document.getElementById('clear');
+const api = globalThis.browser || globalThis.chrome;
+const PREVIEW_CONCURRENCY = 5;
+const PREVIEWS_KEY = "showPreviews";
 
-        button.addEventListener('click', function (e) {
-            browser.runtime.sendMessage({ type: "clear" });
+/**
+ * The toolbar popup: the videos XDM has detected in the active tab, and the monitoring and preview
+ * toggles. All page-supplied text is written with textContent, never innerHTML.
+ */
+class VideoPopup {
+    constructor() {
+        this.items = [];
+        this.showPreviews = true;
+        this.siteHost = "";
+        this.loads = new Map();
+        this.queue = [];
+        this.running = 0;
+    }
+
+    run() {
+        document.addEventListener("DOMContentLoaded", this.onLoad.bind(this), false);
+    }
+
+    onLoad() {
+        Promise.resolve(api.storage.local.get(PREVIEWS_KEY)).then(stored => {
+            this.showPreviews = !stored || stored[PREVIEWS_KEY] !== false;
+            document.getElementById("previews").checked = this.showPreviews;
+            return api.runtime.sendMessage({ type: "stat" });
+        }, () => {
+            this.showPreviews = true;
+            document.getElementById("previews").checked = true;
+            return api.runtime.sendMessage({ type: "stat" });
+        }).then(response => this.onMsg(response), () => { });
+
+        document.getElementById("previews").addEventListener("change", e => {
+            this.showPreviews = e.target.checked;
+            api.storage.local.set({ [PREVIEWS_KEY]: this.showPreviews });
+            this.renderList(this.items);
+        });
+
+        document.getElementById("chk").addEventListener("change", e => {
+            api.runtime.sendMessage({ type: "cmd", enabled: e.target.checked });
             window.close();
         });
 
-        renderList(response.list);
-
-    });
-
-    document.getElementById("chk").addEventListener('click', function () {
-        browser.runtime.sendMessage({ type: "cmd", disable: !this.checked });
-        window.close();
-    });
-};
-
-function toUTF8(str) {
-    var text = "";
-    var arr = str.split(",");
-    for (var i = 0; i < arr.length; i++) {
-        text += String.fromCharCode(arr[i]);
-    }
-    return text;
-}
-
-function renderList(arr) {
-
-    var table = document.getElementById("table");
-
-    // console.log("total element: " +arr.length);
-
-    for (var i = 0; i < arr.length; i++) {
-        var listItem = arr[i];
-
-        var text = toUTF8(listItem.text);
-
-        var info = listItem.info;
-        var id = listItem.id;
-
-        var row = table.insertRow(0);
-        var cell = row.insertCell(0);
-
-        cell.setAttribute("class","card");
-
-
-        var div = document.createElement('div');
-        div.setAttribute("class", "card-body")
-        div.setAttribute("style", "padding: 10px; display: flex; flex-direction: column;");
-
-        var p1 = document.createElement('span');
-        p1.setAttribute("style", "font-family:helvetica,arial,courier; font-size: 14px;");
-        var node = document.createTextNode(text);
-        p1.appendChild(node);
-
-        var p2 = document.createElement('span');
-        p2.id=listItem.id;
-        p2.setAttribute("style", "font-family:helvetica,arial,courier; font-size: 12px; margin-top: 5px; cursor: pointer;");
-        p2.setAttribute("class", "badge badge-dark")
-        p2.addEventListener('click', function (e) {
-           downloadNow(e)
-        });
-        node = document.createTextNode(info);
-        p2.appendChild(node);
-
-        div.appendChild(p1);
-        div.appendChild(p2);
-
-        cell.appendChild(div);
-    }
-    
-    setTimeout(function(){
-        if(arr.length){
-            document.getElementById('content').style.display = 'block';
+        const siteToggle = document.getElementById("siteToggle");
+        if (siteToggle) {
+            siteToggle.addEventListener("change", e => {
+                if (!this.siteHost) {
+                    return;
+                }
+                const muted = !e.target.checked;
+                Promise.resolve(api.runtime.sendMessage({
+                    type: "toggle-site",
+                    host: this.siteHost,
+                    muted: muted
+                })).then(() => {
+                    this.applySiteMutedUI(muted);
+                }, () => { });
+            });
         }
-        document.getElementById('loader').style.display = 'none';
-    }, 500)
 
+        document.getElementById("bulk").addEventListener("click", () => {
+            Promise.resolve(api.tabs.query({ active: true, currentWindow: true })).then(tabs => {
+                if (tabs && tabs[0]) {
+                    api.runtime.sendMessage({ type: "bulk", tabId: tabs[0].id });
+                }
+                window.close();
+            }, () => window.close());
+        });
+
+        document.getElementById("clear").addEventListener("click", () => {
+            api.runtime.sendMessage({ type: "clear" });
+            window.close();
+        });
+
+        const format = document.getElementById("format");
+        const hint = document.getElementById("formatHint");
+        format.addEventListener("click", () => {
+            const show = hint.hidden;
+            hint.hidden = !show;
+            format.setAttribute("aria-expanded", show ? "true" : "false");
+        });
+    }
+
+    onMsg(response) {
+        if (!response) {
+            return;
+        }
+        document.getElementById("chk").checked = response.enabled === true;
+
+        if (response.outdated) {
+            if (response.xdmVersion) {
+                document.getElementById("outdatedVersion").textContent = "XDM " + response.xdmVersion;
+            }
+            if (response.updateUrl) {
+                document.getElementById("outdatedLink").href = response.updateUrl;
+            }
+            document.getElementById("outdated").hidden = false;
+            document.getElementById("previewsToggle").hidden = true;
+        }
+
+        if (response.blockedSite) {
+            document.getElementById("blockedSite").hidden = false;
+            document.getElementById("bulk").disabled = true;
+            return;
+        }
+
+        const list = response.list || [];
+        this.items = list;
+        this.siteHost = response.siteHost || "";
+        const siteToggleRow = document.getElementById("siteToggleRow");
+        const siteHostLabel = document.getElementById("siteHostLabel");
+        const siteToggle = document.getElementById("siteToggle");
+        if (this.siteHost && siteToggleRow && siteHostLabel && siteToggle) {
+            siteHostLabel.textContent = this.siteHost;
+            siteToggle.checked = response.siteMuted !== true;
+            siteToggleRow.hidden = false;
+        }
+
+        this.renderList(list);
+        this.applySiteMutedUI(response.siteMuted === true);
+    }
+
+    applySiteMutedUI(muted) {
+        const mutedEl = document.getElementById("mutedSite");
+        const mutedHost = document.getElementById("mutedHost");
+        if (mutedEl) {
+            if (mutedHost) {
+                mutedHost.textContent = this.siteHost || "this site";
+            }
+            mutedEl.hidden = !muted;
+        }
+        const hasItems = (this.items || []).length > 0;
+        document.getElementById("list").hidden = muted;
+        document.getElementById("empty").hidden = muted || hasItems;
+        document.getElementById("actions").hidden = muted || !hasItems;
+    }
+
+    renderList(items) {
+        const list = document.getElementById("list");
+        const template = document.getElementById("rowTemplate");
+        list.replaceChildren();
+        items.slice().reverse().forEach(item => {
+            const row = template.content.cloneNode(true);
+            const button = row.querySelector(".video-item");
+            const badge = row.querySelector(".format-badge:not(.kind-badge)");
+            const meta = this.splitInfo(item.info);
+
+            row.querySelector(".video-title").textContent = this.titleOf(item.text, meta.format);
+            if (meta.format) {
+                badge.textContent = meta.format;
+                badge.hidden = false;
+            }
+            row.querySelector(".video-size").textContent = meta.rest;
+            button.title = item.text;
+            button.addEventListener("click", () => {
+                api.runtime.sendMessage({ type: "vid", itemId: item.id });
+                window.close();
+            });
+            if (item.subtitle) {
+                row.querySelector(".thumb").classList.add("subtitle");
+            }
+            if (item.playlistCaptured) {
+                const thumb = row.querySelector(".thumb");
+                thumb.classList.add("captured");
+                thumb.title = item.playlistHint || "";
+            }
+            if (item.badge) {
+                const kind = row.querySelector(".kind-badge");
+                kind.textContent = item.badge;
+                kind.hidden = false;
+            }
+            if (item.previewable && this.showPreviews) {
+                this.preview(item.id, row.querySelector(".thumb"));
+            }
+            list.appendChild(row);
+        });
+    }
+
+    preview(id, thumb) {
+        thumb.classList.add("loading");
+        this.loadPreview(id).then(images => {
+            thumb.classList.remove("loading");
+            this.showPreview(thumb, images && images[0]);
+        }).catch(err => {
+            thumb.classList.remove("loading");
+            thumb.title = "Preview unavailable: " + (err && err.message ? err.message : err);
+        });
+    }
+
+    loadPreview(id) {
+        let load = this.loads.get(id);
+        if (!load) {
+            load = FramePreviews.cached(id).then(images =>
+                images && images.length ? images : this.enqueue(() => FramePreviews.load(id)));
+            this.loads.set(id, load);
+        }
+        return load;
+    }
+
+    enqueue(task) {
+        return new Promise((resolve, reject) => {
+            this.queue.push({ task, resolve, reject });
+            this.pump();
+        });
+    }
+
+    pump() {
+        while (this.running < PREVIEW_CONCURRENCY && this.queue.length) {
+            const { task, resolve, reject } = this.queue.shift();
+            this.running++;
+            task().then(resolve, reject).finally(() => {
+                this.running--;
+                this.pump();
+            });
+        }
+    }
+
+    showPreview(thumb, image) {
+        if (!image) {
+            return;
+        }
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = image;
+        thumb.replaceChildren(img);
+        thumb.classList.add("has-preview");
+    }
+
+    splitInfo(info) {
+        const text = (info || "").trim();
+        const match = /^\[([^\]]{1,12})\]\s*(.*)$/.exec(text);
+        return match ? { format: match[1].trim(), rest: match[2].trim() } : { format: "", rest: text };
+    }
+
+    titleOf(name, format) {
+        const text = name || "";
+        if (!format) {
+            return text;
+        }
+        const suffix = "." + format.toLowerCase();
+        return text.toLowerCase().endsWith(suffix) ? text.slice(0, -suffix.length) : text;
+    }
 }
 
-function downloadNow(e){
-    //alert("Sending message for download - id: "+e.target.id+ "target: "+e.target);
-    browser.runtime.sendMessage({ type: "vid", itemId: e.target.id });
-    window.close();
-}
-
-
+const popup = new VideoPopup();
+popup.run();
